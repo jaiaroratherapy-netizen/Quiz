@@ -1,0 +1,147 @@
+{
+  "project_name": "Kirana Counselling Quiz Game",
+  "design_philosophy": {
+    "theme": "Neo-Brutalist Play",
+    "core_concept": "The Mental Gym",
+    "vibe": "High Energy, Tactile, Unapologetically Fun",
+    "anti_patterns": [
+      "No clinical blues or teals",
+      "No generic corporate gradients",
+      "No soft, washed-out shadows (Use hard shadows)",
+      "No 'Inter' for headings"
+    ]
+  },
+  "typography": {
+    "font_family": {
+      "heading": "Bricolage Grotesque, sans-serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "import_url": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+    "rules": {
+      "headings": "font-heading font-bold tracking-tight uppercase",
+      "body": "font-body tracking-normal leading-relaxed",
+      "labels": "font-mono text-xs uppercase tracking-widest"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#FFFDF5",
+      "foreground": "#1a1a1a",
+      "primary": "#7C3AED",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#FF4D8D",
+      "secondary_foreground": "#FFFFFF",
+      "accent": "#D9F99D",
+      "accent_foreground": "#1a1a1a",
+      "muted": "#F3F4F6",
+      "muted_foreground": "#6B7280",
+      "border": "#1a1a1a",
+      "input": "#FFFFFF",
+      "ring": "#7C3AED"
+    },
+    "usage": {
+      "primary": "Main CTAs, Active States",
+      "secondary": "Highlights, Badges, 'Hot' items",
+      "accent": "Success states, decorative blobs",
+      "background": "Warm off-white (Cream) to avoid clinical sterility"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "hard": "4px 4px 0px 0px #1a1a1a",
+      "hard_sm": "2px 2px 0px 0px #1a1a1a",
+      "hard_lg": "8px 8px 0px 0px #1a1a1a"
+    },
+    "borders": {
+      "default": "2px solid #1a1a1a",
+      "thick": "3px solid #1a1a1a"
+    },
+    "radius": {
+      "default": "12px",
+      "pill": "9999px",
+      "none": "0px"
+    }
+  },
+  "components": {
+    "Button": {
+      "base": "font-heading font-bold uppercase tracking-wide transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
+      "variants": {
+        "default": "bg-primary text-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-primary/90",
+        "secondary": "bg-secondary text-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-secondary/90",
+        "outline": "bg-white text-black border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-accent"
+      }
+    },
+    "Card": {
+      "base": "bg-white border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] rounded-xl p-6"
+    },
+    "Input": {
+      "base": "border-2 border-black rounded-lg px-4 py-3 focus:ring-0 focus:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-shadow bg-white font-body"
+    }
+  },
+  "layout": {
+    "container": "max-w-md mx-auto px-4 min-h-screen flex flex-col",
+    "spacing": {
+      "section_gap": "gap-8",
+      "element_gap": "gap-4"
+    },
+    "grid_strategy": "Mobile-first single column. Use 'Bento' grids for Leaderboard (mix of 1x1 and 2x1 cells)."
+  },
+  "motion": {
+    "library": "framer-motion",
+    "variants": {
+      "page_transition": {
+        "initial": { "opacity": 0, "y": 20 },
+        "animate": { "opacity": 1, "y": 0 },
+        "exit": { "opacity": 0, "y": -20 },
+        "transition": { "duration": 0.3, "ease": "easeOut" }
+      },
+      "card_stack": {
+        "initial": { "scale": 0.9, "y": 10, "opacity": 0 },
+        "animate": { "scale": 1, "y": 0, "opacity": 1 }
+      },
+      "button_tap": {
+        "scale": 0.95
+      }
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_bg": "https://images.unsplash.com/photo-1722528490197-fcad1006e762?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "texture_bg": "https://images.unsplash.com/photo-1651611243377-2c15b94ad613?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "trophy_gold": "🥇",
+      "trophy_silver": "🥈",
+      "trophy_bronze": "🥉"
+    },
+    "icons": "lucide-react"
+  },
+  "instructions_to_main_agent": [
+    "1. INSTALL FONTS: Add the Google Fonts import link to the <head> of public/index.html immediately.",
+    "2. CONFIGURE TAILWIND: Update tailwind.config.js to include the new colors, font families, and box-shadow utilities defined in 'visual_enhancers'.",
+    "3. OVERRIDE SHADCN: Do not use default Shadcn styles. Override them with the 'Neo-Brutalist' styles defined in 'components'. specifically borders and shadows.",
+    "4. LAYOUT: The app is mobile-first. Keep the max-width constrained to 'max-w-md' or 'max-w-lg' for the main game container to simulate a mobile app experience on desktop.",
+    "5. ANIMATION: Wrap all page content in a Framer Motion <motion.div> using the 'page_transition' variant.",
+    "6. GAMEPLAY: Ensure the 3-2-1 countdown is full-screen and dramatic.",
+    "7. LEADERBOARD: Use the 'texture_bg' as a subtle background pattern for the leaderboard page.",
+    "8. DATA-TESTID: Add data-testid to all interactive elements (buttons, inputs, quiz options)."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Create new components that match the style and conventions of existing components when needed",
+    "Examine existing components to understand the project's component patterns before creating new ones",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use sonner for toasts"
+  ]
+}
